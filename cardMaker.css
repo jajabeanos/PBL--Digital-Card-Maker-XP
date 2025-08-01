@@ -1,0 +1,206 @@
+/* Enhanced Card Maker styles */
+.card-workspace {
+    display: flex;
+    gap: 20px;
+    padding: 15px;
+    background: #e8e8e8;
+    border: 1px solid #ababab;
+}
+
+.form-panel {
+    width: 300px;
+    background: linear-gradient(to bottom, #ffffff, #f0f0f0);
+    border: 2px solid #9db6d2;
+    border-radius: 5px;
+    padding: 15px;
+    box-shadow: 0 3px 5px rgba(0, 0, 0, 0.2);
+}
+
+.form-group {
+    margin-bottom: 15px;
+    position: relative;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #003399;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 5px;
+    border: 2px inset #dadada;
+    border-radius: 3px;
+    background: #ffffff;
+    font-family: "Tahoma", sans-serif;
+}
+
+.form-group input[type="file"] {
+    border: 1px solid #9db6d2;
+    background: #f5f9ff;
+    padding: 8px;
+}
+
+.form-group input[type="color"] {
+    height: 30px;
+    cursor: pointer;
+}
+
+.preview-panel {
+    flex: 1;
+}
+
+.preview-window {
+    border: 3px solid #9db6d2;
+    border-radius: 5px;
+    background: #d1e0f1;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.preview-window .title-bar {
+    background: linear-gradient(to right, #0078d7, #3a96dd);
+    padding: 5px 8px;
+    border-radius: 3px 3px 0 0;
+}
+
+.preview-content {
+    height: 450px;
+    background: #ffffff;
+    padding: 15px;
+    border: 2px inset #c0c0c0;
+    overflow: auto;
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.1);
+}
+
+.decoration-picker {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    background: #f5f9ff;
+    border: 2px inset #9db6d2;
+    padding: 10px;
+    margin-top: 15px;
+    border-radius: 3px;
+}
+
+.decoration-item {
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    transition: all 0.2s ease;
+}
+
+.decoration-item:hover {
+    border-color: #3a96dd;
+    box-shadow: 0 0 5px rgba(58, 150, 221, 0.5);
+    transform: scale(1.1);
+}
+
+.loading-text {
+    text-align: center;
+    padding: 30px;
+    color: #0078d7;
+    font-size: 14px;
+    font-style: italic;
+}
+
+small {
+    color: #666666;
+    font-size: 11px;
+    display: block;
+    margin-top: 3px;
+}
+
+/* Enhanced toolbar styling */
+.toolbar {
+    background: linear-gradient(to bottom, #f0f0f0, #e0e0e0);
+    border: 1px solid #9db6d2;
+    padding: 8px;
+    margin-bottom: 15px;
+    border-radius: 3px;
+}
+
+.toolbar-button {
+    background: linear-gradient(to bottom, #ffffff, #f0f0f0);
+    border: 1px solid #9db6d2;
+    padding: 5px 10px;
+    margin-right: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 3px;
+    color: #0067b8;
+    font-weight: bold;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s ease;
+}
+
+.toolbar-button:hover {
+    background: linear-gradient(to bottom, #e3f1fa, #c4e5f6);
+    border-color: #0078d7;
+}
+
+.toolbar-button:active {
+    background: #d0e9f8;
+    border-style: inset;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Card content styling */
+.card-content {
+    position: relative;
+    padding: 20px;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    border: 1px solid #d0d0d0;
+    border-radius: 5px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    min-height: 350px;
+}
+
+.card-content h2 {
+    margin-top: 0;
+    color: #0067b8;
+    border-bottom: 2px solid #d1e0f1;
+    padding-bottom: 5px;
+    text-shadow: 1px 1px 1px rgba(255, 255, 255, 0.8);
+}
+
+.card-photo-placeholder {
+    width: 150px;
+    height: 150px;
+    border: 2px dashed #9db6d2;
+    background: #f5f9ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 15px 0;
+    color: #0078d7;
+    border-radius: 5px;
+}
+
+.card-photo {
+    max-width: 150px;
+    max-height: 150px;
+    display: block;
+    margin: 15px 0;
+    border: 5px dotted white;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Section headers */
+.section-header {
+    background: linear-gradient(to bottom, #e3f1fa, #d1e0f1);
+    padding: 5px 10px;
+    margin-bottom: 10px;
+    border-radius: 3px;
+    border-left: 4px solid #0078d7;
+    font-weight: bold;
+    color: #003399;
+}

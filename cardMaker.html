@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Create | Card Creator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="cardMaker.css">
+</head>
+
+<body background="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMFwxR9K8bBDPDKyX4YO9TQ6wf5wf4pAZsbA&s">
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="login.html">Login</a>
+        <a href="cardMaker.html">Create a Card</a>
+        <a href="myCards.html">My Cards</a>
+    </nav>
+
+    <div class="window" id="cardMakerWindow">
+        <div class="title-bar">
+            <div class="title-bar-text">Card Maker XP - New Card*</div>
+            <div class="title-bar-controls">
+                <button aria-label="Minimize">_</button>
+                <button aria-label="Maximize">□</button>
+                <button aria-label="Close">X</button>
+            </div>
+        </div>
+
+        <div class="window-body">
+            <div class="toolbar">
+                <button class="toolbar-button" onclick="newCard()">
+                    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAJQSURBVDjLjZNvSBNxGMefi/yXiBgiImJQViASUSFWJFKGZYWYlJH+UZQJFZEIp2Bpff+4SlMrzYxIi5BVGmJaTrPMnNNcQ51zc1Su3W7u5va7u93udu90rzXrcuF74cPzPO/zeb7vj+dVAaj6X/QsqM8LY9OhSU0xP6l5yE/Kbb6MQkF2nEQtS0xRnDRu7J8hzeZD3m1D+lXP5sGR65gfuYbE42IsqssotvcGAVLz6t+gVYxUDcbHq5C8XoZ17QXw2jLwzpuwpLkIT1cebkAgb9qQUYVcK29KnKhE0lSJFK/C0pMKpGw1SNtrkLJeRMJUjpjhDEL9x1t3BQS9u+bLtpc4xMCjM+3knQqkrRWI6Qna1nWK2l6G0NAJRHWnEO4rweRA8UFZIH5TyH2DhyE19h7Q3WiVpZ8LZeJEMYTeEkT6P4D36OvuDUj6KrD88i2S+CfySF0zoVmWhHopJA1nEenR1MsCRuvp3wGJ8Sd1E7UoNRhnmGVJ1JcR15fBZ6sYkQUGDFU7AxLvlc8CjsAmzMvSS2Z+3vEoeCfzEexWv5QFJvTldEBSeC+cEJDJTbPNfUTscX5GKN4JoaMMQvtB+NuPwNOsOpgFDGRMU4sR4XkDwtPFkIUeICW2IxUbw/LEa7iMFXg5VLlREuilDq1yrwJrYW1kVVjBykTcvgjfcxXc7ftAu1tlAUObap2K0JsQt6oR15eDt6nBK85htvkoOP1e0HaVuCswpj3Qy+hvQNBzvE3OXmUFZxzPQNtL/vl6rT7ZvwBBVulJiRwMBAAAAABJRU5ErkJggg=="
+                        alt="New">
+                    New
+                </button>
+                <button class="toolbar-button" onclick="saveCard()">
+                    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAIySURBVDjLpVNLaxNRFP6STCYzaWpNJjVZpLRa0QguhCL1UbqoSKUKLiwFwb0u3PgPpAtxowvBhdAHCEVF8NG0RerCBumpkirG2iYz6SwymXku517HiOCmB86cO/d+3/nuuRdJCIHNPHJj6q8KHsv9Ve+iVuQz+Bm8k/monUm6WqYtlKbTi1t7pJQEJUmCZdv1ztJiNHLu5ImDp7/7/Wry7Owf6BDEFbIh0WjUOhGpQUF/KAQkZJQJezIJ13WFEHjuwfD7YqE4aBFUJxaL9cfj/SiXV+H3+xEKhWCaJigQmSyuFVamZ77tWG7b2O/ulfxdRPTooWz7cFVH4CfEPh9EUTB17SqCLVvhuA5eskx7PxaQyai+40WjVcWDR1PQdb3W+jIziVgsasGhSgQl2SCQYq2smCpKS2uwbR75Qh4vXr1APp/f4C8WixOUhMCAVcKx3r44ZFkmxgQMQ0cymdRAaeHyxUtHY7EYCoUCJiYmJulqL5VK/izLIpNkL9epXZFeUFUVqqrA59PgOC5ZYuI9VUwkEohEIjh/fvj0yMjIGJmvK5VdWG5Q11BVbZOk+vzPVrXUdR39/f2YmJy4RWBZymazV8j1x8UmDvgCfkhSrdKup0OqXnBZVJmUj8YPYNvQtqNmxBgkVLzzt1FoQi1JqiJqHKYG23ZAkjH26DFGR0fR19eHvr5eBINBsIcGwBR+ac2uNvJDJNz5CwjDMDmT2VsIfhNUjiOrgU3+mf8EGAAUFAYCR6NJRgAAAABJRU5ErkJggg=="
+                        alt="Save">
+                    Save
+                </button>
+                <button class="toolbar-button" onclick="printCard()">
+                    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAIpSURBVDjLddM9aFRBFIbh98zM3WyyIUSIFv4Q0SJKECzU2EUr/xKrYCM2dlbaiDaClWih1lopqFhYWQgWQbSMRfArRRGJRQIJBjVZvbN778yxxY0b3cPpzjnzhvPNUVdnJ+rftli/v7m0tHxCRFpVNeh4AWjEKH8j1PiP9ZfrWM6c9GF+9vLa2qe3RHRFxfveB0MhTXKn3FuX6ESzHZx1716+ODtRXjw3RrRFWKg3Yjr/AxjCGCKYJmUyBdrtNp7npbbcvrx2+uzQwECMbTQ/RfBTUYDwvxFz1FDYuPbIy1KMHbafnn47PTs0DO7m41bzQJwCDD60yCBMmGIwYA3nLJXiB84Okc5MYestmoQPxqCGQMwqK8rdh8ezEaZQvK80sSYM89HanvUCbLAfw3SiXnAgeI+o7/F6uWjtSBP7qDxGDJ5UlpGzCQhHvGDsZxNrmtgBR7kXoifdyvXnq/yI9JIlRD1ZYsQslBFzCG/XL3CwmaNjmUT9k4Sg/KRkUMm4Q2iXhUSlHBFxBGBATBMYVUMUQ0F4u/nsxJJFF5WzvV8j0UE01RhJUKJYswEIJ6HWUgY3rz8wpgEO70UyXyAGpMEKCCKJuIygIAYEoW//MvUv7jAQe9DuQ1OvXytKEH/3Xz65tZ8Wvn1Q2d9HAhBKQDJwCfWv7iJ6i8Qmi24ZkK6tQFRROdIRjy8cWQ8D8Ft4mJadtuvrdvdS9Pvtz7fGN98Qiag9VW20bTbZ/gJMjB3/ALGzA5U/vzntAAAAAElFTkSuQmCC"
+                        alt="Print">
+                    Print
+                </button>
+            </div>
+
+            <div class="card-workspace">
+                <!-- Left side - Form -->
+                <div class="form-panel">
+                    <div class="section-header">Card Design</div>
+                    <div class="form-group">
+                        <label for="bgColor">Background Color:</label>
+                        <input type="color" id="bgColor" value="#ffffff">
+                    </div>
+
+                    <div class="section-header">Card Information</div>
+                    <div class="form-group">
+                        <label for="nameInput">Name:</label>
+                        <input type="text" id="nameInput" placeholder="Enter name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ageInput">Age:</label>
+                        <input type="number" id="ageInput" placeholder="Enter age">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="descInput">Description:</label>
+                        <textarea id="descInput" rows="4" placeholder="Enter a description..."></textarea>
+                    </div>
+
+                    <div class="section-header">Media</div>
+                    <div class="form-group">
+                        <label for="photoInput">Photo:</label>
+                        <input type="file" id="photoInput" accept="image/*">
+                        <small>Upload a photo for your card (JPG, PNG format)</small>
+                    </div>
+                </div>
+
+                <!-- Right side - Preview -->
+                <div class="preview-panel">
+                    <div class="preview-window">
+                        <div class="title-bar">
+                            <div class="title-bar-text">Preview</div>
+                        </div>
+                        <div class="preview-content" id="cardPreview">
+                            <div class="loading-text">
+                                Loading preview...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="cardMaker.js"></script>
+</body>
+
+</html>

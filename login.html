@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Login | Card Creator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="login.css">
+</head>
+
+<body background="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMFwxR9K8bBDPDKyX4YO9TQ6wf5wf4pAZsbA&s">
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="login.html">Login</a>
+        <a href="cardMaker.html">Create a Card</a>
+        <a href="myCards.html">My Cards</a>
+    </nav>
+
+    <div class="window" id="loginWindow">
+        <div class="title-bar">
+            <div class="title-bar-text">Login - Card Maker XP</div>
+            <div class="title-bar-controls">
+                <button aria-label="Minimize">_</button>
+                <button aria-label="Maximize">□</button>
+                <button aria-label="Close">X</button>
+            </div>
+        </div>
+
+        <div class="window-body">
+            <div class="login-form">
+                <div id="loginForm">
+                    <h3>Login or Register</h3>
+                    <p>Enter your username and password to login or register a new account.</p>
+                    <form id="authForm">
+                        <input type="hidden" name="action" value="login">
+                        <div class="form-group">
+                            <label>Username:</label>
+                            <input type="text" name="username" id="username" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password:</label>
+                            <input type="password" name="password" id="password" required>
+                        </div>
+                        <button type="submit">Login / Register</button>
+                    </form>
+                </div>
+            </div>
+
+            <div id="errorMessage" class="error-message"></div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('authForm');
+            const errorMessage = document.getElementById('errorMessage');
+
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                errorMessage.textContent = '';
+
+                const formData = new FormData(form);
+
+                try {
+                    const response = await fetch('login.php', {
+                        method: 'POST',
+                        body: formData,
+                        headers: {
+                            'X-Requested-With': 'XMLHttpRequest'
+                        }
+                    });
+
+                    const result = await response.json();
+
+                    if (result.success) {
+                        window.location.href = 'index.html';
+                    } else {
+                        errorMessage.textContent = result.message || 'Authentication failed';
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    errorMessage.textContent = 'An error occurred. Please try again.';
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
